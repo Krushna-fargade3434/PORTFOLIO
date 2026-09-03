@@ -34,7 +34,7 @@ const projects = [
     description: 'A responsive weather dashboard with live forecasts, search, and polished UI transitions.',
     tech: ['React.js', 'Material-UI', 'JavaScript', 'OpenWeatherMap API', 'Vite'],
     live: 'https://weather-dost-pied.vercel.app/',
-    github: 'https://github.com/Krushna-fargade3434/WeatherIQ,
+    github: 'https://github.com/Krushna-fargade3434/WeatherIQ',
     image: 'https://images.unsplash.com/photo-1504608524841-42fe6f032b4b?auto=format&fit=crop&w=900&q=80',
   },
   {
@@ -44,6 +44,14 @@ const projects = [
     live: 'https://scriblet.vercel.app/',
     github: 'https://github.com/Krushna-fargade3434/SCRIBLET',
     image: 'https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=900&q=80',
+  },
+  {
+    title: 'Zerodha',
+    description: 'A full-stack trading platform clone with authentication, dashboard, portfolio, holdings, and order management.',
+    tech: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'JavaScript'],
+    live: 'https://zerodha-frontend34.netlify.app/',
+    github: 'https://github.com/Krushna-fargade3434/ZERODHA.git',
+    image: 'https://zerodha.com/z-connect/wp-content/uploads/2020/01/Portfolio-analytics.png',
   },
 ];
 
