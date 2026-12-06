@@ -51,7 +51,7 @@ const projects = [
     tech: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'JavaScript'],
     live: 'https://zerodha-frontend34.netlify.app/',
     github: 'https://github.com/Krushna-fargade3434/ZERODHA.git',
-    image: 'https://zerodha.com/z-connect/wp-content/uploads/2020/01/Portfolio-analytics.png',
+    image: 'https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=900&q=80',
   },
 ];
 

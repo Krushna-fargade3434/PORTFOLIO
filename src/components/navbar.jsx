@@ -1,8 +1,16 @@
 import { NavLink } from 'react-router-dom';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 
 function Navbar() {
     const [open, setOpen] = useState(false);
+    const [dark, setDark] = useState(() => {
+        return localStorage.getItem('theme') === 'dark';
+    });
+
+    useEffect(() => {
+        document.documentElement.setAttribute('data-theme', dark ? 'dark' : '');
+        localStorage.setItem('theme', dark ? 'dark' : 'light');
+    }, [dark]);
 
     return (
         <nav className="site-nav fixed w-full top-0 z-50" role="navigation" aria-label="Main navigation">
@@ -15,21 +23,42 @@ function Navbar() {
                     </div>
                 </NavLink>
 
-                <button className="md:hidden rounded-full border border-[color:var(--border)] bg-[color:var(--card-bg)] p-2 text-[color:var(--text-primary)]" onClick={() => setOpen(!open)} aria-label="Toggle navigation" aria-expanded={open} aria-controls="primary-navigation">
-                    {open ? '✕' : '☰'}
-                </button>
-
-                <div id="primary-navigation" className={`${open ? 'flex' : 'hidden'} md:flex nav-links gap-6 md:gap-8`}>
-                    <NavLink to="/home" className={({isActive}) => `nav-link ${isActive ? 'active' : ''}`}>Home</NavLink>
-                    <NavLink to="/about" className={({isActive}) => `nav-link ${isActive ? 'active' : ''}`}>About</NavLink>
-                    <NavLink to="/skills" className={({isActive}) => `nav-link ${isActive ? 'active' : ''}`}>Skills</NavLink>
-                    <NavLink to="/projects" className={({isActive}) => `nav-link ${isActive ? 'active' : ''}`}>Projects</NavLink>
-                    <NavLink to="/contact" className={({isActive}) => `nav-link ${isActive ? 'active' : ''}`}>Contact</NavLink>
+                <div className="flex items-center gap-2 md:hidden">
+                    <button
+                        onClick={() => setDark(!dark)}
+                        aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}
+                        className="rounded-full border border-[color:var(--border)] bg-[color:var(--card-bg)] p-2 text-[color:var(--text-primary)]"
+                    >
+                        {dark ? '☀️' : '🌙'}
+                    </button>
+                    <button className="rounded-full border border-[color:var(--border)] bg-[color:var(--card-bg)] p-2 text-[color:var(--text-primary)]" onClick={() => setOpen(!open)} aria-label="Toggle navigation" aria-expanded={open} aria-controls="primary-navigation">
+                        {open ? '✕' : '☰'}
+                    </button>
                 </div>
 
-                <a href="/RESUME-KRUSHNA.pdf" className="btn-primary hidden md:inline-flex" download>
-                    Resume
-                </a>
+                <div id="primary-navigation" className={`${open ? 'flex' : 'hidden'} md:flex nav-links gap-6 md:gap-8`}>
+                    <NavLink to="/home" onClick={() => setOpen(false)} className={({isActive}) => `nav-link ${isActive ? 'active' : ''}`}>Home</NavLink>
+                    <NavLink to="/about" onClick={() => setOpen(false)} className={({isActive}) => `nav-link ${isActive ? 'active' : ''}`}>About</NavLink>
+                    <NavLink to="/skills" onClick={() => setOpen(false)} className={({isActive}) => `nav-link ${isActive ? 'active' : ''}`}>Skills</NavLink>
+                    <NavLink to="/projects" onClick={() => setOpen(false)} className={({isActive}) => `nav-link ${isActive ? 'active' : ''}`}>Projects</NavLink>
+                    <NavLink to="/contact" onClick={() => setOpen(false)} className={({isActive}) => `nav-link ${isActive ? 'active' : ''}`}>Contact</NavLink>
+                    <a href="/RESUME-KRUSHNA.pdf" className="btn-primary md:hidden" download onClick={() => setOpen(false)}>
+                        Resume
+                    </a>
+                </div>
+
+                <div className="hidden md:flex items-center gap-3">
+                    <button
+                        onClick={() => setDark(!dark)}
+                        aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}
+                        className="rounded-full border border-[color:var(--border)] bg-[color:var(--card-bg)] p-2 text-[color:var(--text-primary)] transition hover:border-[color:var(--accent)]"
+                    >
+                        {dark ? '☀️' : '🌙'}
+                    </button>
+                    <a href="/RESUME-KRUSHNA.pdf" className="btn-primary" download>
+                        Resume
+                    </a>
+                </div>
             </div>
         </nav>
     );
