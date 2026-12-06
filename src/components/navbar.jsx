@@ -42,9 +42,11 @@ function Navbar() {
                     <NavLink to="/skills" onClick={() => setOpen(false)} className={({isActive}) => `nav-link ${isActive ? 'active' : ''}`}>Skills</NavLink>
                     <NavLink to="/projects" onClick={() => setOpen(false)} className={({isActive}) => `nav-link ${isActive ? 'active' : ''}`}>Projects</NavLink>
                     <NavLink to="/contact" onClick={() => setOpen(false)} className={({isActive}) => `nav-link ${isActive ? 'active' : ''}`}>Contact</NavLink>
-                    <a href="/RESUME-KRUSHNA.pdf" className="btn-primary md:hidden" download onClick={() => setOpen(false)}>
-                        Resume
-                    </a>
+                    {open && (
+                        <a href="/RESUME-KRUSHNA.pdf" className="btn-primary self-start" download onClick={() => setOpen(false)}>
+                            Resume
+                        </a>
+                    )}
                 </div>
 
                 <div className="hidden md:flex items-center gap-3">
