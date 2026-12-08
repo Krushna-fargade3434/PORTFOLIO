@@ -3,29 +3,34 @@ import SectionHeading from '../components/SectionHeading';
 
 const skillGroups = [
   {
-    title: 'Languages',
+    title: 'Programming Languages',
     icon: '💬',
-    items: ['Java', 'JavaScript', 'C++', 'Python'],
+    items: ['Java', 'C++', 'Python', 'JavaScript', 'TypeScript', 'SQL'],
   },
   {
-    title: 'Frontend',
+    title: 'Frontend Development',
     icon: '🖼️',
-    items: ['React', 'Tailwind CSS', 'Bootstrap', 'HTML', 'CSS'],
+    items: ['React.js', 'HTML', 'CSS', 'Tailwind CSS', 'Bootstrap', 'EJS'],
   },
   {
-    title: 'Backend',
+    title: 'Backend Development',
     icon: '⚙️',
-    items: ['Node.js', 'Express', 'REST APIs', 'JWT', 'Postman'],
+    items: ['Node.js', 'Express.js', 'FastAPI', 'REST APIs', 'Java Web'],
   },
   {
-    title: 'Database',
+    title: 'Databases & Platforms',
     icon: '🗄️',
-    items: ['MongoDB', 'SQL', 'Supabase', 'PostgreSQL'],
+    items: ['MongoDB', 'MySQL', 'PostgreSQL', 'Firebase', 'Supabase'],
   },
   {
-    title: 'Tools',
+    title: 'Development Tools',
     icon: '🧰',
-    items: ['Git', 'GitHub', 'Docker', 'VS Code', 'Terminal'],
+    items: ['Git', 'GitHub', 'Docker', 'VS Code', 'MongoDB Atlas', 'Vercel'],
+  },
+  {
+    title: 'Additional Technologies',
+    icon: '🔌',
+    items: ['Maven', 'Vite', 'Netlify', 'OpenAI API'],
   },
 ];
 
@@ -34,22 +39,27 @@ function Skills() {
     <AnimatedSection className="py-6">
       <div className="mx-auto max-w-6xl">
         <SectionHeading
-          eyebrow="Technical Expertise"
-          title="A modern toolkit for building thoughtful products"
-          description="I focus on practical full-stack development with a strong foundation in responsive UI, backend systems, APIs, and data-driven applications."
+          eyebrow="Technical Skills"
+          title="Technical Skills"
+          description="A practical toolkit built through coursework, personal projects, and professional experience."
           align="center"
         />
 
-        <div className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-          {skillGroups.map((group, index) => (
-            <div key={group.title} className="rounded-[1.75rem] border border-[color:var(--border)] bg-[color:var(--card-bg)]/80 p-6 shadow-[0_16px_35px_rgba(15,23,42,0.05)] transition hover:-translate-y-1 hover:border-[color:var(--accent)]" style={{ transitionDelay: `${index * 60}ms` }}>
-              <div className="flex items-center gap-3">
-                <span className="rounded-full bg-[color:var(--accent)]/10 p-2 text-lg">{group.icon}</span>
-                <h3 className="text-xl font-semibold text-[color:var(--text-primary)]">{group.title}</h3>
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+          {skillGroups.map((group) => (
+            <div
+              key={group.title}
+              className="card p-5"
+            >
+              <div className="flex items-center gap-2 mb-4">
+                <span className="text-base">{group.icon}</span>
+                <h3 className="text-card-heading" style={{ color: 'var(--text-primary)' }}>
+                  {group.title}
+                </h3>
               </div>
-              <div className="mt-5 flex flex-wrap gap-2">
+              <div className="flex flex-wrap gap-2">
                 {group.items.map((item) => (
-                  <span key={item} className="rounded-full border border-[color:var(--border)] bg-[color:var(--bg-page)] px-3 py-2 text-sm text-[color:var(--text-secondary)]">{item}</span>
+                  <span key={item} className="badge">{item}</span>
                 ))}
               </div>
             </div>

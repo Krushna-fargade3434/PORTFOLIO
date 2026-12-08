@@ -3,27 +3,32 @@ import { motion } from 'framer-motion';
 const MotionDiv = motion.div;
 
 function SectionHeading({ eyebrow, title, description, align = 'left' }) {
+  const centered = align === 'center';
+
   return (
     <MotionDiv
-      initial={{ opacity: 0, y: 18 }}
+      initial={{ opacity: 0, y: 14 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.3 }}
-      transition={{ duration: 0.5 }}
-      className={`max-w-3xl ${align === 'center' ? 'mx-auto text-center' : ''}`}
+      transition={{ duration: 0.45 }}
+      className={`max-w-2xl ${centered ? 'mx-auto text-center' : ''}`}
     >
-      {eyebrow ? (
-        <p className="text-sm font-semibold uppercase tracking-[0.3em] text-[color:var(--accent)] mb-3">
+      {eyebrow && (
+        <p className="text-eyebrow mb-2" style={{ color: 'var(--accent)' }}>
           {eyebrow}
         </p>
-      ) : null}
-      <h2 className="text-3xl md:text-4xl font-semibold tracking-tight text-[color:var(--text-primary)]">
+      )}
+      <h2 className="text-page-heading" style={{ color: 'var(--text-primary)' }}>
         {title}
       </h2>
-      {description ? (
-        <p className="mt-4 text-base md:text-lg leading-8 text-[color:var(--text-secondary)]">
+      {description && (
+        <p
+          className="text-body mt-3 whitespace-pre-line"
+          style={{ color: 'var(--text-secondary)' }}
+        >
           {description}
         </p>
-      ) : null}
+      )}
     </MotionDiv>
   );
 }

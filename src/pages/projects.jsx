@@ -7,15 +7,15 @@ const MotionArticle = motion.article;
 const projects = [
   {
     title: 'BookMyCorner',
-    description: 'A full-stack rental marketplace with cloud-based uploads, secure auth, and polished listing management.',
-    tech: ['Node.js', 'Express', 'MongoDB', 'Passport.js', 'Cloudinary', 'Bootstrap'],
+    description: 'A full-stack rental marketplace with cloud-based uploads, secure authentication, and polished listing management.',
+    tech: ['Node.js', 'Express.js', 'MongoDB', 'Passport.js', 'Cloudinary', 'Bootstrap'],
     live: 'https://bookmycorner34.netlify.app/listings',
     github: 'https://github.com/Krushna-fargade3434/BookMyCorner.git',
     image: 'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=900&q=80',
   },
   {
     title: 'MiniGPT',
-    description: 'An AI chat assistant with persistent conversation threads, markdown rendering, and a responsive React experience.',
+    description: 'An AI chat assistant with persistent conversation threads, markdown rendering, and a responsive React interface.',
     tech: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'OpenAI API'],
     live: 'https://mini-gptx.vercel.app',
     github: 'https://github.com/Krushna-fargade3434/MiniGPT',
@@ -23,15 +23,15 @@ const projects = [
   },
   {
     title: 'PayTrax',
-    description: 'A finance tracker with interactive analytics, secure Supabase auth, and modern dashboard interactions.',
-    tech: ['React', 'TypeScript', 'Supabase', 'PostgreSQL', 'Tailwind CSS'],
+    description: 'A personal finance tracker with interactive analytics, secure Supabase auth, and a modern dashboard.',
+    tech: ['React.js', 'TypeScript', 'Supabase', 'PostgreSQL', 'Tailwind CSS'],
     live: 'https://paytrax.vercel.app',
     github: 'https://github.com/Krushna-fargade3434/PAYTRAX.git',
     image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=80',
   },
   {
     title: 'WeatherIQ',
-    description: 'A responsive weather dashboard with live forecasts, search, and polished UI transitions.',
+    description: 'A responsive weather dashboard with live forecasts, city search, and clean UI transitions.',
     tech: ['React.js', 'Material-UI', 'JavaScript', 'OpenWeatherMap API', 'Vite'],
     live: 'https://weather-dost-pied.vercel.app/',
     github: 'https://github.com/Krushna-fargade3434/WeatherIQ',
@@ -39,14 +39,14 @@ const projects = [
   },
   {
     title: 'Scriblet',
-    description: 'A secure notes app with authentication, search, customization, and a clean product experience.',
+    description: 'A secure notes app with authentication, search, theme customization, and PWA support.',
     tech: ['React.js', 'TypeScript', 'Tailwind CSS', 'Supabase', 'PostgreSQL', 'PWA'],
     live: 'https://scriblet.vercel.app/',
     github: 'https://github.com/Krushna-fargade3434/SCRIBLET',
     image: 'https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=900&q=80',
   },
   {
-    title: 'Zerodha',
+    title: 'Zerodha Clone',
     description: 'A full-stack trading platform clone with authentication, dashboard, portfolio, holdings, and order management.',
     tech: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'JavaScript'],
     live: 'https://zerodha-frontend34.netlify.app/',
@@ -60,26 +60,55 @@ function Projects() {
     <AnimatedSection className="py-6">
       <div className="mx-auto max-w-6xl">
         <SectionHeading
-          eyebrow="Featured Projects"
-          title="Products that combine usability with technical depth"
-          description="Each project reflects a blend of thoughtful UX, solid engineering decisions, and strong product instincts."
+          eyebrow="Projects"
+          title="Featured Projects"
+          description="Selected projects that reflect my full-stack experience, product thinking, and technical depth."
           align="center"
         />
 
-        <div className="mt-10 grid gap-6 md:grid-cols-2">
-          {projects.map((project) => (
-            <MotionArticle key={project.title} whileHover={{ y: -6, scale: 1.01 }} transition={{ duration: 0.25 }} className="group flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-[color:var(--border)] bg-[color:var(--card-bg)]/80 shadow-[0_18px_42px_rgba(15,23,42,0.06)]">
-              <div className="flex flex-1 flex-col p-6">
-                <h3 className="text-xl font-semibold text-[color:var(--text-primary)]">{project.title}</h3>
-                <p className="mt-3 flex-1 text-sm leading-7 text-[color:var(--text-secondary)]">{project.description}</p>
-                <div className="mt-4 flex flex-wrap gap-2">
+        <div className="mt-10 grid gap-5 md:grid-cols-2">
+          {projects.map((project, i) => (
+            <MotionArticle
+              key={project.title}
+              initial={{ opacity: 0, y: 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.4, delay: i * 0.05 }}
+              className="card flex flex-col h-full overflow-hidden"
+            >
+              {/* Image */}
+              <div className="h-44 overflow-hidden" style={{ background: 'var(--card-bg-alt)' }}>
+                <img
+                  src={project.image}
+                  alt={project.title}
+                  className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+                  loading="lazy"
+                  onError={(e) => { e.target.style.display = 'none'; }}
+                />
+              </div>
+
+              {/* Content */}
+              <div className="flex flex-1 flex-col p-5">
+                <h3 className="text-card-heading" style={{ color: 'var(--text-primary)' }}>
+                  {project.title}
+                </h3>
+                <p className="text-small mt-2 flex-1" style={{ color: 'var(--text-secondary)' }}>
+                  {project.description}
+                </p>
+
+                <div className="mt-4 flex flex-wrap gap-1.5">
                   {project.tech.map((tech) => (
-                    <span key={tech} className="rounded-full border border-[color:var(--border)] bg-[color:var(--bg-page)] px-3 py-1 text-xs font-medium text-[color:var(--text-secondary)]">{tech}</span>
+                    <span key={tech} className="badge">{tech}</span>
                   ))}
                 </div>
-                <div className="mt-6 flex flex-wrap gap-3">
-                  <a href={project.live} target="_blank" rel="noreferrer" className="btn-secondary inline-flex items-center gap-2">Live Demo ↗</a>
-                  <a href={project.github} target="_blank" rel="noreferrer" className="btn-ghost inline-flex items-center gap-2">GitHub ↗</a>
+
+                <div className="mt-5 flex gap-3">
+                  <a href={project.live} target="_blank" rel="noreferrer" className="btn-primary text-xs px-4 py-2">
+                    Live Demo ↗
+                  </a>
+                  <a href={project.github} target="_blank" rel="noreferrer" className="btn-ghost text-xs px-4 py-2">
+                    GitHub ↗
+                  </a>
                 </div>
               </div>
             </MotionArticle>
