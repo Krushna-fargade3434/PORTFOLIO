@@ -1,14 +1,17 @@
 import AnimatedSection from '../components/AnimatedSection';
 import SectionHeading from '../components/SectionHeading';
 import ExperienceCard from '../components/ExperienceCard';
-import { experience } from '../data/portfolio';
+import SEOHead from '../components/SEOHead';
+import { experience, pageSEO } from '../data/portfolio';
 
 const professional = experience.filter((e) => e.type === 'professional');
 const leadership   = experience.filter((e) => e.type === 'leadership');
 
 function Experience() {
   return (
-    <AnimatedSection className="py-6">
+    <>
+      <SEOHead title={pageSEO.experience.title} description={pageSEO.experience.description} />
+      <AnimatedSection className="py-6">
       <div className="mx-auto max-w-3xl">
 
         <SectionHeading
@@ -57,6 +60,7 @@ function Experience() {
 
       </div>
     </AnimatedSection>
+    </>
   );
 }
 

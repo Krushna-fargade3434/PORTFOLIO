@@ -4,30 +4,63 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/png" href="/portfolio-logo.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Krushna Fargade is a Full Stack Developer and Computer Engineering student building modern web applications, AI-powered experiences, and polished digital products." />
-    <meta name="theme-color" content="#f8f5ee" />
-    <meta property="og:title" content="Krushna Fargade | Full Stack Developer" />
-    <meta property="og:description" content="Explore Krushna Fargade’s portfolio of full-stack projects, technical expertise, certifications, and contact information." />
-    <meta property="og:type" content="website" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Krushna Fargade | Full Stack Developer" />
-    <meta name="twitter:description" content="Portfolio of a full stack developer and AI enthusiast focused on scalable web applications." />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <title>Krushna Fargade | Full Stack Developer</title>
+
+    <!-- Primary SEO -->
+    <title>Krushna Fargade | Full-Stack Developer Portfolio</title>
+    <meta name="description" content="Portfolio of Krushna Fargade, a Computer Engineering student and Full-Stack Developer specializing in modern web development, REST APIs, databases, and AI-powered applications." />
+    <meta name="author" content="Krushna Fargade" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://krushna-portfolio.vercel.app/" />
+    <meta name="theme-color" content="#F7F5EF" />
+
+    <!-- Open Graph -->
+    <meta property="og:type"        content="website" />
+    <meta property="og:url"         content="https://krushna-portfolio.vercel.app/" />
+    <meta property="og:title"       content="Krushna Fargade | Full-Stack Developer Portfolio" />
+    <meta property="og:description" content="Portfolio of Krushna Fargade, a Computer Engineering student and Full-Stack Developer specializing in modern web development, REST APIs, databases, and AI-powered applications." />
+    <meta property="og:image"       content="https://krushna-portfolio.vercel.app/portfolio-logo.png" />
+    <meta property="og:site_name"   content="Krushna Fargade Portfolio" />
+    <meta property="og:locale"      content="en_IN" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card"        content="summary_large_image" />
+    <meta name="twitter:title"       content="Krushna Fargade | Full-Stack Developer Portfolio" />
+    <meta name="twitter:description" content="Portfolio of Krushna Fargade, a Computer Engineering student and Full-Stack Developer." />
+    <meta name="twitter:image"       content="https://krushna-portfolio.vercel.app/portfolio-logo.png" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+    <!-- Structured data -->
     <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Krushna Fargade",
-        "jobTitle": "Full Stack Developer",
-        "url": "https://example.com",
-        "sameAs": [
-          "https://github.com/Krushna-fargade3434",
-          "https://www.linkedin.com/in/krushna-fargade3434"
-        ]
-      }
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Krushna Fargade",
+      "jobTitle": "Full-Stack Developer",
+      "url": "https://krushna-portfolio.vercel.app",
+      "sameAs": [
+        "https://github.com/Krushna-fargade3434",
+        "https://www.linkedin.com/in/krushna-fargade3434"
+      ]
+    }
+    </script>
+
+    <!-- Theme flash prevention: apply saved or system theme before first paint -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('theme');
+          if (!saved) {
+            saved = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          }
+          if (saved === 'dark') {
+            document.documentElement.setAttribute('data-theme', 'dark');
+          }
+        } catch (e) {}
+      })();
     </script>
   </head>
   <body>

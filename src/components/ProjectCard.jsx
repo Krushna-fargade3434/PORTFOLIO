@@ -1,9 +1,8 @@
-// Reusable project card — used on Home (featured) and Projects page.
 function ProjectCard({ project, featured = false }) {
   return (
     <article
       className="card flex flex-col h-full overflow-hidden group"
-      style={{ background: 'var(--card-bg)' }}
+      aria-label={`${project.title} project`}
     >
       {/* Image */}
       <div
@@ -12,9 +11,11 @@ function ProjectCard({ project, featured = false }) {
       >
         <img
           src={project.image}
-          alt={project.title}
+          alt={`${project.title} screenshot`}
           className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
           loading="lazy"
+          width={900}
+          height={506}
           onError={(e) => { e.target.style.display = 'none'; }}
         />
         {featured && (
@@ -44,22 +45,32 @@ function ProjectCard({ project, featured = false }) {
           {project.description}
         </p>
 
-        {/* Tech badges */}
         <div className="flex flex-wrap gap-1.5">
           {project.tech.map((t) => (
             <span key={t} className="badge">{t}</span>
           ))}
         </div>
 
-        {/* Actions */}
         <div className="flex flex-wrap gap-2 pt-1">
           {project.live && (
-            <a href={project.live} target="_blank" rel="noreferrer" className="btn-primary" style={{ fontSize: '0.8rem', padding: '0.45rem 1rem' }}>
+            <a
+              href={project.live}
+              target="_blank"
+              rel="noreferrer"
+              className="btn-primary"
+              style={{ fontSize: '0.8rem', padding: '0.45rem 1rem' }}
+            >
               Live Demo ↗
             </a>
           )}
           {project.github && (
-            <a href={project.github} target="_blank" rel="noreferrer" className="btn-ghost" style={{ fontSize: '0.8rem', padding: '0.45rem 1rem' }}>
+            <a
+              href={project.github}
+              target="_blank"
+              rel="noreferrer"
+              className="btn-ghost"
+              style={{ fontSize: '0.8rem', padding: '0.45rem 1rem' }}
+            >
               GitHub ↗
             </a>
           )}

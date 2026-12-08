@@ -2,7 +2,8 @@ import AnimatedSection from '../components/AnimatedSection';
 import SectionHeading from '../components/SectionHeading';
 import EducationCard from '../components/EducationCard';
 import CertCard from '../components/CertCard';
-import { education, certifications, achievements } from '../data/portfolio';
+import SEOHead from '../components/SEOHead';
+import { education, certifications, achievements, pageSEO } from '../data/portfolio';
 
 const interests = [
   { icon: '🌐', label: 'Full-Stack Web Development' },
@@ -14,7 +15,9 @@ const interests = [
 
 function About() {
   return (
-    <AnimatedSection className="py-6">
+    <>
+      <SEOHead title={pageSEO.about.title} description={pageSEO.about.description} />
+      <AnimatedSection className="py-6">
       <div className="mx-auto max-w-5xl flex flex-col gap-12">
 
         {/* ── Introduction ── */}
@@ -115,6 +118,7 @@ function About() {
 
       </div>
     </AnimatedSection>
+    </>
   );
 }
 

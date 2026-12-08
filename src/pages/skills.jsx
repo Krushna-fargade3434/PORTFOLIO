@@ -1,10 +1,13 @@
 import AnimatedSection from '../components/AnimatedSection';
 import SectionHeading from '../components/SectionHeading';
-import { skillGroups } from '../data/portfolio';
+import SEOHead from '../components/SEOHead';
+import { skillGroups, pageSEO } from '../data/portfolio';
 
 function Skills() {
   return (
-    <AnimatedSection className="py-6">
+    <>
+      <SEOHead title={pageSEO.skills.title} description={pageSEO.skills.description} />
+      <AnimatedSection className="py-6">
       <div className="mx-auto max-w-6xl">
         <SectionHeading
           eyebrow="Technical Skills"
@@ -36,6 +39,7 @@ function Skills() {
         </p>
       </div>
     </AnimatedSection>
+    </>
   );
 }
 

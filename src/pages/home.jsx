@@ -3,14 +3,17 @@ import { Link } from 'react-router-dom';
 import AnimatedSection from '../components/AnimatedSection';
 import SectionHeading from '../components/SectionHeading';
 import ProjectCard from '../components/ProjectCard';
-import { meta, highlights, projects, skillGroups, experience } from '../data/portfolio';
+import SEOHead from '../components/SEOHead';
+import { meta, highlights, projects, skillGroups, experience, pageSEO } from '../data/portfolio';
 
 const MotionDiv = motion.div;
 const featuredProjects = projects.filter((p) => p.featured);
 
 function Home() {
   return (
-    <div className="flex flex-col gap-20 py-6">
+    <>
+      <SEOHead title={pageSEO.home.title} description={pageSEO.home.description} />
+      <div className="flex flex-col gap-20 py-6">
 
       {/* ══ 1. Hero ══════════════════════════════════════════════════════════════ */}
       <AnimatedSection className="min-h-[72vh] grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr]">
@@ -184,6 +187,7 @@ function Home() {
       </AnimatedSection>
 
     </div>
+    </>
   );
 }
 
