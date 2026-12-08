@@ -1,38 +1,6 @@
 import AnimatedSection from '../components/AnimatedSection';
 import SectionHeading from '../components/SectionHeading';
-
-const skillGroups = [
-  {
-    title: 'Programming Languages',
-    icon: '💬',
-    items: ['Java', 'C++', 'Python', 'JavaScript', 'TypeScript', 'SQL'],
-  },
-  {
-    title: 'Frontend Development',
-    icon: '🖼️',
-    items: ['React.js', 'HTML', 'CSS', 'Tailwind CSS', 'Bootstrap', 'EJS'],
-  },
-  {
-    title: 'Backend Development',
-    icon: '⚙️',
-    items: ['Node.js', 'Express.js', 'FastAPI', 'REST APIs', 'Java Web'],
-  },
-  {
-    title: 'Databases & Platforms',
-    icon: '🗄️',
-    items: ['MongoDB', 'MySQL', 'PostgreSQL', 'Firebase', 'Supabase'],
-  },
-  {
-    title: 'Development Tools',
-    icon: '🧰',
-    items: ['Git', 'GitHub', 'Docker', 'VS Code', 'MongoDB Atlas', 'Vercel'],
-  },
-  {
-    title: 'Additional Technologies',
-    icon: '🔌',
-    items: ['Maven', 'Vite', 'Netlify', 'OpenAI API'],
-  },
-];
+import { skillGroups } from '../data/portfolio';
 
 function Skills() {
   return (
@@ -47,10 +15,7 @@ function Skills() {
 
         <div className="mt-10 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
           {skillGroups.map((group) => (
-            <div
-              key={group.title}
-              className="card p-5"
-            >
+            <div key={group.title} className="card p-5">
               <div className="flex items-center gap-2 mb-4">
                 <span className="text-base">{group.icon}</span>
                 <h3 className="text-card-heading" style={{ color: 'var(--text-primary)' }}>
@@ -65,6 +30,10 @@ function Skills() {
             </div>
           ))}
         </div>
+
+        <p className="mt-8 text-small text-center" style={{ color: 'var(--text-secondary)' }}>
+          Skills are listed based on verified project usage and coursework — no proficiency percentages.
+        </p>
       </div>
     </AnimatedSection>
   );
